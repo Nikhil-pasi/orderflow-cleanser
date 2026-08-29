@@ -1,0 +1,13 @@
+{
+  "name": "orderflow-cleanser",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixed-format sale order sheet cleaner and exporter.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/process.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

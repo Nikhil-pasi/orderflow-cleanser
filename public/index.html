@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrderFlow Cleanser</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">OF</div>
+          <div>
+            <h1>OrderFlow Cleanser</h1>
+            <p>Sale order export processor</p>
+          </div>
+        </div>
+        <div class="status-pill">
+          <span aria-hidden="true"></span>
+          Local processor ready
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="sidebar" aria-label="Processing summary">
+          <div class="visual-card">
+            <img src="/assets/orderflow-illustration.png" alt="Spreadsheet rows flowing into a clean export file" />
+          </div>
+
+          <div class="summary-title">
+            <p class="eyebrow">Run Summary</p>
+            <h2>Processing results</h2>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric uploaded">
+              <span>Uploaded</span>
+              <strong id="uploadedRows">0</strong>
+            </div>
+            <div class="metric removed">
+              <span>Removed</span>
+              <strong id="removedRows">0</strong>
+            </div>
+            <div class="metric exported">
+              <span>Exported</span>
+              <strong id="exportedRows">0</strong>
+            </div>
+            <div class="metric columns">
+              <span>Columns</span>
+              <strong id="outputColumns">20</strong>
+            </div>
+          </div>
+
+          <div class="pipeline">
+            <div class="pipeline-head">
+              <span></span>
+              <h3>Pipeline</h3>
+            </div>
+            <ol>
+              <li><span>01</span> Select source fields</li>
+              <li><span>02</span> Arrange final layout</li>
+              <li><span>03</span> Remove Busy Kids rows</li>
+              <li><span>04</span> Add channel rates</li>
+              <li><span>05</span> Finish dispatch fields</li>
+            </ol>
+          </div>
+        </aside>
+
+        <section class="panel">
+          <section class="hero-panel">
+            <div>
+              <p class="eyebrow">Fixed-format sale order CSV</p>
+              <h2>Clean sale orders into your final dispatch sheet.</h2>
+              <p>
+                Upload the standard export and download the cleaned file with mapped columns,
+                commission rates, payment type, dispatch month, and shipping status.
+              </p>
+            </div>
+            <button id="downloadBtn" class="button secondary" type="button" disabled>
+              Download CSV
+            </button>
+          </section>
+
+          <form id="uploadForm" class="upload-zone">
+            <div class="upload-icon" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="upload-copy">
+              <strong>Choose the sale order file</strong>
+              <span id="fileLabel">CSV files up to 25 MB</span>
+            </div>
+            <input id="fileInput" type="file" accept=".csv,text/csv" />
+            <button class="button primary" type="submit">Process Sheet</button>
+          </form>
+
+          <div id="message" class="message" role="status"></div>
+
+          <div class="table-wrap">
+            <div class="table-header">
+              <div>
+                <p class="eyebrow">Output Preview</p>
+                <h3>Final columns</h3>
+              </div>
+              <span id="previewNote">No file processed yet</span>
+            </div>
+            <div class="table-scroll">
+              <table id="previewTable">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
